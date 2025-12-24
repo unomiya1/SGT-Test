@@ -1,0 +1,102 @@
+.section-2
+  position: relative
+  background: #111606
+  height: 100vh
+
+  .content-wrapper
+    position: relative
+    padding-right: 55vw
+    min-height: 100vh
+
+    .text-content
+      position: absolute
+      left: 40px
+      bottom: 40px
+      z-index: 3
+      max-width: calc(45vw - 80px)
+      color: #c6fb50
+
+      .section-title
+        font-size: clamp(1.6rem, 3.2vw, 3rem)
+        margin: 0 0 1rem 0
+
+      .section-description
+        font-size: clamp(0.95rem, 1.2vw, 1.05rem)
+        max-width: 38rem
+
+      opacity: 0
+      transform: translateY(20px)
+      transition: opacity .6s ease, transform .6s cubic-bezier(.2,.9,.3,1)
+
+      &.in-view
+        opacity: 1
+        transform: translateY(0)
+
+  .image-layer
+    position: absolute
+    right: 0
+    top: 0
+    bottom: 0
+    width: 45vw
+    overflow: hidden
+    border-radius: 40px 0 0 40px
+
+    .popup-image
+      width: 100%
+      height: 100%
+      object-fit: cover
+      opacity: 1
+      transform: scale(1)
+      transition: transform .3s ease
+      position: relative
+      z-index: 1
+
+    .icon
+      width: 80px
+      height: auto
+      position: absolute
+      z-index: 2
+      top: 50%
+      left: 50%
+      transform: translate(-50%, -50%)
+      pointer-events: none
+
+    .popup-image.show
+      opacity: 1
+
+  @media (max-width: 1200px)
+    .content-wrapper
+      padding-right: 45vw
+    .image-layer
+      width: 45vw
+
+  @media (max-width: 1024px)
+    .content-wrapper
+      padding-right: 55vw
+    .image-layer
+      width: 55vw
+
+  @media (max-width: 768px)
+    .content-wrapper
+      padding-right: 0
+      display: grid
+      grid-template-columns: 1fr 1fr
+      align-items: end
+      column-gap: 16px
+      padding: 16px
+      min-height: 60vh
+    .text-content
+      position: static
+      max-width: 100%
+      margin: 0
+      padding: 0
+    .image-layer
+      position: static
+      transform: none
+      width: 100%
+      height: 32vh
+      margin: 0
+      border-radius: 12px
+      grid-column: 2
+      .icon
+        width: 48px
